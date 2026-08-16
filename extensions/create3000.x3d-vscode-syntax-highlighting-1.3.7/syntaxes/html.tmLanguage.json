@@ -1,0 +1,27 @@
+{
+  "fileTypes": [],
+  "injectionSelector": "L:text.html -comment -(string - meta.embedded)",
+  "patterns": [
+    {
+      "include": "#html-script-fields"
+    }
+  ],
+  "scopeName": "html.script.fields.x3d",
+  "repository": {
+    "html-script-fields": {
+      "begin": "(?:(>)|.)(?=<(?i:x3d-canvas))(?!.*?</(?i:x3d-canvas))",
+      "beginCaptures": {
+				"1": {
+					"name": "punctuation.definition.tag.end.html"
+				}
+			},
+      "end": "(?=</(?i:x3d-canvas))",
+      "patterns": [
+        {
+          "contentName": "meta.embedded.block.xml",
+          "include": "text.xml"
+        }
+      ]
+    }
+  }
+}

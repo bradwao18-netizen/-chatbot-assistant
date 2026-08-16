@@ -1,0 +1,45 @@
+{
+  "state_machine": {
+    "initial_state": "WELCOME",
+    "states": {
+      "WELCOME": {
+        "bot_message": "Hi! Welcome to Northstar Retail Support. What can I help you with today?",
+        "options": [
+          { "label": "📦 Track Order", "next_state": "PROMPT_ORDER_ID" },
+          { "label": "🔄 Return/Refund", "next_state": "RETURN_FLOW" }
+        ]
+      },
+      "PROMPT_ORDER_ID": {
+        "bot_message": "Please type your Order ID (e.g., #NS-10023).",
+        "input_required": true,
+        "validation_regex": "^#?NS-[0-9]{5}$",
+        "next_state_on_valid": "LOOKUP_ORDER",
+        "next_state_on_invalid": "INVALID_ORDER_ID"
+      },
+      "LOOKUP_ORDER": {
+        "action": "API_CALL_LOOKUP_DATABASE",
+        "responses": {
+          "SHIPPED": {
+            "bot_message": "Good news! Order {order_id} has shipped via FedEx.\n• Tracking #: {tracking_no}\n• Est. Delivery: {est_date}",
+            "options": [{ "label": "🔙 Back to Menu", "next_state": "WELCOME" }]
+          },
+          "PROCESSING": {
+            "bot_message": "Order {order_id} is currently being packed in our warehouse and will ship within 24 hours.",
+            "options": [{ "label": "🔙 Back to Menu", "next_state": "WELCOME" }]
+          },
+          "NOT_FOUND": {
+            "bot_message": "Sorry, we couldn't find an order matching that ID.",
+            "options": [
+              { "label": "🔄 Try Again", "next_state": "PROMPT_ORDER_ID" },
+              { "label": "👤 Talk to Agent", "next_state": "HANDOFF_HUMAN" }
+            ]
+          }
+        }
+      },
+      "INVALID_ORDER_ID": {
+        "bot_message": "That format doesn't look quite right. Order IDs look like #NS-12345.",
+        "options": [{ "label": "🔄 Try Again", "next_state": "PROMPT_ORDER_ID" }]
+      }
+    }
+  }
+}

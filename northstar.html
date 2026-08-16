@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northstar Support Bot MVP</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f8; margin: 0; padding: 20px; display: flex; justify-content: center; }
+    .chat-card { width: 100%; max-width: 450px; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; height: 600px; }
+    .chat-header { background: #1a202c; color: #ffffff; padding: 16px; font-weight: bold; font-size: 1.1rem; text-align: center; }
+    .chat-logs { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 80%; padding: 10px 14px; border-radius: 12px; font-size: 0.95rem; line-height: 1.4; }
+    .bot-msg { background: #edf2f7; color: #2d3748; align-self: flex-start; border-bottom-left-radius: 2px; }
+    .user-msg { background: #3182ce; color: #ffffff; align-self: flex-end; border-bottom-right-radius: 2px; }
+    .options-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .opt-btn { background: #ffffff; border: 1px solid #3182ce; color: #3182ce; padding: 6px 12px; border-radius: 16px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+    .opt-btn:hover { background: #3182ce; color: #ffffff; }
+    .chat-input-area { display: flex; padding: 10px; border-top: 1px solid #e2e8f0; background: #fafafa; }
+    .chat-input-area input { flex: 1; padding: 10px; border: 1px solid #cbd5e0; border-radius: 6px; outline: none; }
+    .chat-input-area button { margin-left: 8px; padding: 10px 16px; background: #3182ce; color: white; border: none; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<div class="chat-card">
+  <div class="chat-header">Northstar Support Assistant</div>
+  <div class="chat-logs" id="chatLogs"></div>
+  <div class="chat-input-area">
+    <input type="text" id="userInput" placeholder="Type order number or query..." onkeydown="if(event.key==='Enter') handleSend()">
+    <button onclick="handleSend()">Send</button>
+  </div>
+</div>
+
+<script>
+  // Sample Order Database
+  const orderDB = {
+    "1001": { status: "Shipped", carrier: "FedEx", tracking: "FX-98231", expected: "Tomorrow by 5 PM", items: "Wireless Headphones" },
+    "1002": { status: "Processing", carrier: "N/A", tracking: "Pending", expected: "2-3 business days", items: "Mechanical Keyboard" },
+    "1003": { status: "Delivered", carrier: "UPS", tracking: "UPS-44102", expected: "Delivered Yesterday", items: "Ergonomic Chair" }
+  };
+
+  let activeState = "MAIN_MENU";
+
+  function appendMessage(text, sender) {
+    const logs = document.getElementById("chatLogs");
+    const msgDiv = document.createElement("div");
+    msgDiv.className = `msg ${sender}-msg`;
+    if (sender === "user") {
+      msgDiv.textContent = text;
+    } else {
+      msgDiv.innerHTML = text;
+    }
+    logs.appendChild(msgDiv);
+    logs.scrollTop = logs.scrollHeight;
+  }
+
+  function showMenuOptions() {
+    const logs = document.getElementById("chatLogs");
+    const optsDiv = document.createElement("div");
+    optsDiv.className = "options-container";
+    optsDiv.innerHTML = `
+      <button class="opt-btn" onclick="triggerFlow('ORDER_STATUS')">Check Order Status</button>
+      <button class="opt-btn" onclick="triggerFlow('RETURN_POLICY')">Returns & Refund Info</button>
+    `;
+    logs.appendChild(optsDiv);
+    logs.scrollTop = logs.scrollHeight;
+  }
+
+  function triggerFlow(flow) {
+    if (flow === 'ORDER_STATUS') {
+      activeState = "AWAITING_ORDER_ID";
+      appendMessage("Check Order Status", "user");
+      appendMessage("Please enter your 4-digit Order Number (e.g., 1001, 1002, or 1003):", "bot");
+    } else if (flow === 'RETURN_POLICY') {
+      activeState = "RETURN_MENU";
+      appendMessage("Returns & Refund Info", "user");
+      appendMessage("What would you like to know about returns?", "bot");
+      showReturnOptions();
+    }
+  }
+
+  function showReturnOptions() {
+    const logs = document.getElementById("chatLogs");
+    const optsDiv = document.createElement("div");
+    optsDiv.className = "options-container";
+    optsDiv.innerHTML = `
+      <button class="opt-btn" onclick="handleReturnQuery('INSTRUCTIONS')">How do I return an item?</button>
+      <button class="opt-btn" onclick="handleReturnQuery('TIMELINE')">When will I get my refund?</button>
+      <button class="opt-btn" onclick="resetMenu()">Main Menu</button>
+    `;
+    logs.appendChild(optsDiv);
+    logs.scrollTop = logs.scrollHeight;
+  }
+
+  function handleReturnQuery(type) {
+    if (type === 'INSTRUCTIONS') {
+      appendMessage("How do I return an item?", "user");
+      appendMessage("<b>Return Instructions:</b><br>1. Pack unused items in original packaging.<br>2. Attach prepaid label from your package.<br>3. Drop off at any authorized drop point within 30 days of purchase.", "bot");
+    } else if (type === 'TIMELINE') {
+      appendMessage("When will I get my refund?", "user");
+      appendMessage("<b>Refund Timeline:</b><br>Refunds are processed within 3-5 business days after our warehouse inspects the returned item. You will receive an email confirmation once issued.", "bot");
+    }
+    setTimeout(resetMenu, 1000);
+  }
+
+  function handleSend() {
+    const input = document.getElementById("userInput");
+    const val = input.value.trim();
+    if (!val) return;
+
+    appendMessage(val, "user");
+    input.value = "";
+
+    if (activeState === "AWAITING_ORDER_ID") {
+      if (orderDB[val]) {
+        const item = orderDB[val];
+        appendMessage(`<b>Order #${val} Status:</b> ${item.status}<br><b>Items:</b> ${item.items}<br><b>Tracking:</b> ${item.tracking}<br><b>ETA:</b> ${item.expected}`, "bot");
+      } else {
+        appendMessage(`Order #${val} was not found. Please try entering <b>1001</b>, <b>1002</b>, or <b>1003</b> for this prototype demo.`, "bot");
+      }
+      setTimeout(resetMenu, 1200);
+    } else {
+      appendMessage("I didn't quite catch that. Please select an option from below:", "bot");
+      resetMenu();
+    }
+  }
+
+  function resetMenu() {
+    activeState = "MAIN_MENU";
+    appendMessage("How else can I assist you today?", "bot");
+    showMenuOptions();
+  }
+
+  // Initialize
+  appendMessage("Hello! Welcome to Northstar Retail Support. How can I help you?", "bot");
+  showMenuOptions();
+</script>
+
+</body>
+</html>

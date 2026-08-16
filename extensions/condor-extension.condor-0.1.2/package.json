@@ -1,0 +1,133 @@
+{
+	"name": "condor",
+	"displayName": "condor",
+	"description": "Turns .txt files into executable & debuggable programs.",
+	"version": "0.1.2",
+	"engines": {
+		"vscode": "^1.96.0"
+	},
+	"publisher": "condor-extension",
+	"icon": "media/condor-icon.png",
+	"categories": [
+		"Programming Languages",
+		"Snippets",
+		"AI",
+		"Education",
+		"Other",
+		"Debuggers"
+	],
+	"activationEvents": [
+		"onLanguage:plaintext",
+		"onDebug",
+		"onDebugInitialConfigurations",
+		"onDebugResolve:txt-debug"
+	],
+	"main": "./out/extension.js",
+	"contributes": {
+		"commands": [],
+		"breakpoints": [
+			{
+				"language": "plaintext"
+			}
+		],
+		"debuggers": [
+			{
+				"type": "txt-debug",
+				"label": "TXT Debugger",
+				"program": "./out/debugAdapter.js",
+				"languages": [
+					"plaintext"
+				],
+				"initialConfigurations": [
+					{
+						"type": "txt-debug",
+						"request": "launch",
+						"name": "Ask for file name",
+						"program": "${workspaceFolder}/${command:AskForProgramName}",
+						"stopOnEntry": true
+					}
+				],
+				"configurationAttributes": {
+					"launch": {
+						"required": [
+							"program"
+						],
+						"properties": {
+							"program": {
+								"type": "string",
+								"description": "Absolute path to a text file.",
+								"default": "${workspaceFolder}/${command:AskForProgramName}"
+							},
+							"stopOnEntry": {
+								"type": "boolean",
+								"description": "Automatically stop after launch.",
+								"default": true
+							},
+							"trace": {
+								"type": "boolean",
+								"description": "Enable logging of the Debug Adapter Protocol.",
+								"default": true
+							}
+						}
+					},
+					"attach": {
+						"required": [
+							"program"
+						],
+						"properties": {
+							"program": {
+								"type": "string",
+								"description": "Absolute path to a text file.",
+								"default": "${workspaceFolder}/${command:AskForProgramName}"
+							},
+							"stopOnEntry": {
+								"type": "boolean",
+								"description": "Automatically stop after attach.",
+								"default": true
+							},
+							"trace": {
+								"type": "boolean",
+								"description": "Enable logging of the Debug Adapter Protocol.",
+								"default": true
+							}
+						}
+					}
+				}
+			}
+		]
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run compile",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"pretest": "npm run compile && npm run lint",
+		"lint": "eslint src",
+		"test": "vscode-test"
+	},
+	"devDependencies": {
+		"@types/mocha": "^10.0.10",
+		"@types/node": "20.x",
+		"@types/path-browserify": "^1.0.3",
+		"@types/vscode": "^1.96.0",
+		"@typescript-eslint/eslint-plugin": "^8.17.0",
+		"@typescript-eslint/parser": "^8.17.0",
+		"@vscode/test-cli": "^0.0.10",
+		"@vscode/test-electron": "^2.4.1",
+		"eslint": "^9.16.0",
+		"typescript": "^5.7.2"
+	},
+	"dependencies": {
+		"await-notify": "^1.0.1",
+		"base64-js": "^1.5.1",
+		"path-browserify": "^1.0.1",
+		"vscode-debugadapter": "^1.51.0"
+	},
+	"extensionDependencies": [
+		"github.copilot"
+	],
+	"__metadata": {
+		"installedTimestamp": 1786697280146,
+		"targetPlatform": "undefined",
+		"size": 2029977
+	}
+}

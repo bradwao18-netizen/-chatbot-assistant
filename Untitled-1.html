@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    /* Chatbot Widget Container */
+    .chat-widget {
+      width: 360px;
+      height: 520px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background-color: #ffffff;
+    }
+
+    /* Header */
+    .chat-header {
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chat-title { font-weight: 600; font-size: 16px; }
+    .status-badge { font-size: 12px; color: #4ade80; }
+
+    /* Message Stream */
+    .chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background-color: #f8fafc;
+    }
+    .msg { max-width: 80%; padding: 10px 14px; border-radius: 10px; font-size: 14px; line-height: 1.4; }
+    .bot-msg { background-color: #e2e8f0; color: #1e293b; align-self: flex-start; border-bottom-left-radius: 2px; }
+    .user-msg { background-color: #2563eb; color: #ffffff; align-self: flex-end; border-bottom-right-radius: 2px; }
+
+    /* Quick Action Buttons */
+    .quick-replies { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .btn-pill {
+      background-color: #ffffff;
+      border: 1px solid #2563eb;
+      color: #2563eb;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .btn-pill:hover { background-color: #2563eb; color: #ffffff; }
+
+    /* Input Area */
+    .chat-input-area {
+      padding: 12px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input-area input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      outline: none;
+    }
+    .send-btn {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chat-widget">
+    <div class="chat-header">
+      <div>
+        <div class="chat-title">Northstar Assistant</div>
+        <div class="status-badge">● Online</div>
+      </div>
+    </div>
+
+    <div class="chat-messages">
+      <div class="msg bot-msg">
+        Hi there! 👋 Welcome to Northstar Retail. How can I help you today?
+        <div class="quick-replies">
+          <button class="btn-pill">📦 Track Order</button>
+          <button class="btn-pill">🔄 Return Item</button>
+        </div>
+      </div>
+      <div class="msg user-msg">Track Order</div>
+      <div class="msg bot-msg">Please enter your 6-digit Order ID (e.g., #NS-88421).</div>
+    </div>
+
+    <div class="chat-input-area">
+      <input type="text" placeholder="Type your message..." />
+      <button class="send-btn">Send</button>
+    </div>
+  </div>
+
+</body>
+</html>

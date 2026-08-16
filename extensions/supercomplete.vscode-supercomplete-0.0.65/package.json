@@ -1,0 +1,310 @@
+{
+	"publisher": "supercomplete",
+	"name": "vscode-supercomplete",
+	"displayName": "SuperComplete - AI Text Formatter for plaintext, txt, http, xml, markdown, latex, etc. and Free AI GPT-5 Agentic Chat and Autocomplete",
+	"description": "AI Text Formatter for plaintext, txt, http, xml, markdown, latex, etc. and Free AI GPT-5 Agentic Chat and Autocomplete",
+	"icon": "media/logo.png",
+	"version": "0.0.65",
+	"engines": {
+		"vscode": "^1.0.0"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/supercomplete/supercomplete"
+	},
+	"keywords": [
+		"format",
+		"formatter",
+		"prettier",
+		"rest client",
+		"ai",
+		"gpt",
+		"agent",
+		"free",
+		"javascript",
+		"python",
+		"markdown",
+		"latex",
+		"rest",
+		"chat"
+	],
+	"categories": [
+		"Formatters",
+		"AI",
+		"Chat",
+		"Data Science",
+		"Programming Languages",
+		"Snippets",
+		"Linters",
+		"Debuggers",
+		"Extension Packs",
+		"Language Packs",
+		"Testing",
+		"Visualization",
+		"Education",
+		"Machine Learning",
+		"Keymaps",
+		"Themes",
+		"Other"
+	],
+	"activationEvents": [
+		"onStartupFinished",
+		"onLanguage:js",
+		"workspaceContains:**/*.js",
+		"onView:supercomplete-chatView"
+	],
+	"main": "./dist-ext/extension.min.js",
+	"contributes": {
+		"configuration": {
+			"title": "SuperComplete",
+			"properties": {
+				"vscode-supercomplete.excludedFiles": {
+					"type": "array",
+					"default": [
+						"*.log",
+						"*.lock",
+						"*.min.js",
+						"*.min.css",
+						"package-lock.json",
+						"yarn.lock"
+					],
+					"description": "File patterns to exclude from AI completions"
+				},
+				"vscode-supercomplete.opencodeUrl": {
+					"type": "string",
+					"default": "",
+					"description": "OpenCode API URL (e.g. http://127.0.0.1:4096). Leave empty to use OPENCODE_API_URL env or default."
+				}
+			}
+		},
+		"languages": [
+			{
+				"id": "http",
+				"extensions": [
+					".http",
+					".rest"
+				],
+				"aliases": [
+					"HTTP",
+					"http"
+				]
+			},
+			{
+				"id": "plaintext",
+				"extensions": [
+					".txt"
+				],
+				"aliases": [
+					"plaintext"
+				]
+			},
+			{
+				"id": "xml",
+				"extensions": [
+					".xml"
+				],
+				"aliases": [
+					"XML",
+					"xml"
+				]
+			},
+			{
+				"id": "yaml",
+				"extensions": [
+					".yaml",
+					".yml"
+				],
+				"aliases": [
+					"YAML",
+					"yaml"
+				]
+			},
+			{
+				"id": "markdown",
+				"extensions": [
+					".md",
+					".markdown"
+				],
+				"aliases": [
+					"Markdown",
+					"markdown"
+				]
+			},
+			{
+				"id": "latex",
+				"extensions": [
+					".tex",
+					".latex"
+				],
+				"aliases": [
+					"LaTeX",
+					"latex"
+				]
+			}
+		],
+		"formatters": [
+			{
+				"language": "http",
+				"selector": "source.http",
+				"id": "supercomplete-formatter",
+				"title": "HTTP Format Formatter",
+				"default": true
+			},
+			{
+				"language": "plaintext",
+				"selector": "source.plaintext",
+				"id": "supercomplete-formatter",
+				"title": "HTTP Format Formatter",
+				"default": true
+			},
+			{
+				"language": "xml",
+				"selector": "source.xml",
+				"id": "supercomplete-formatter",
+				"title": "XML Format Formatter",
+				"default": true
+			},
+			{
+				"language": "yaml",
+				"selector": "source.yaml",
+				"id": "supercomplete-formatter",
+				"title": "YAML Format Formatter",
+				"default": true
+			},
+			{
+				"language": "markdown",
+				"selector": "source.markdown",
+				"id": "supercomplete-formatter",
+				"title": "Markdown Format Formatter",
+				"default": true
+			},
+			{
+				"language": "latex",
+				"selector": "source.latex",
+				"id": "supercomplete-formatter",
+				"title": "LaTeX Format Formatter",
+				"default": true
+			}
+		],
+		"commands": [
+			{
+				"command": "vscode-supercomplete.showMultiDecoration",
+				"title": "Decorations: Show Demo"
+			},
+			{
+				"command": "vscode-supercomplete.clearDecorations",
+				"title": "Decorations: Clear All"
+			},
+			{
+				"command": "vscode-supercomplete.acceptSuggestion",
+				"title": "Decorations: Accept Suggestion"
+			},
+			{
+				"command": "vscode-supercomplete.rejectSuggestion",
+				"title": "Decorations: Reject Suggestion"
+			},
+			{
+				"command": "vscode-supercomplete.aiFormat",
+				"title": "SuperComplete: Format Document With AI"
+			},
+			{
+				"command": "vscode-supercomplete.acceptCompletion",
+				"title": "Accept Completion"
+			},
+			{
+				"command": "vscode-supercomplete.cancelCompletion",
+				"title": "Cancel Completion"
+			},
+			{
+				"command": "vscode-supercomplete.toggleCodeCompletion",
+				"title": "Toggle Code Completion"
+			},
+			{
+				"command": "vscode-supercomplete.openChat",
+				"title": "SuperComplete: Open Chat"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "vscode-supercomplete.acceptSuggestion",
+				"key": "tab",
+				"when": "editorTextFocus && live-decorations.isInSuggestionRange"
+			},
+			{
+				"command": "vscode-supercomplete.rejectSuggestion",
+				"key": "escape",
+				"when": "editorTextFocus && live-decorations.isInSuggestionRange"
+			},
+			{
+				"command": "vscode-supercomplete.acceptCompletion",
+				"key": "Tab",
+				"when": "editorTextFocus && supercompleteHasSuggestion"
+			},
+			{
+				"command": "vscode-supercomplete.cancelCompletion",
+				"key": "Escape",
+				"when": "editorTextFocus && supercompleteHasSuggestion || editorTextFocus && supercompleteAutocompleteEnabled"
+			}
+		],
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "supercomplete-sidebar",
+					"title": "SuperComplete",
+					"icon": "media/chatview-icon.svg"
+				}
+			]
+		},
+		"views": {
+			"supercomplete-sidebar": [
+				{
+					"icon": "media/chatview-icon.svg",
+					"id": "supercomplete-chatView",
+					"name": "Chat",
+					"type": "webview"
+				}
+			]
+		}
+	},
+	"scripts": {
+		"dev": "node dev.js",
+		"dev:prod": "cross-env MINIFY=1 node dev.js",
+		"build": "node dev.js --once",
+		"build:prod": "node dev.js --once --prod",
+		"vscode:prepublish": "node dev.js --once --prod"
+	},
+	"devDependencies": {
+		"@base-ui/react": "^1.2.0",
+		"@opencode-ai/sdk": "^1.18.4",
+		"@tailwindcss/vite": "^4.3.1",
+		"@vitejs/plugin-react": "^4.3.0",
+		"@vscode/test-electron": "^2.5.2",
+		"convex": "^1.40.0",
+		"cross-env": "^7.0.3",
+		"dotenv": "^17.4.2",
+		"esbuild": "^0.25.0",
+		"highlight.js": "^11.11.1",
+		"lucide-react": "^0.454.0",
+		"marked": "^18.0.7",
+		"marked-highlight": "^2.2.4",
+		"react-dom": "^19.0.0",
+		"react-router-dom": "^7.2.0",
+		"sonner": "^1.5.0",
+		"tailwindcss": "^4.3.1",
+		"vite": "^6.0.0"
+	},
+	"dependencies": {
+		"fast-xml-parser": "^5.10.1",
+		"google-auth-library": "^10.9.1",
+		"react": "^19.0.0",
+		"valtio": "^1.11.2"
+	},
+	"overrides": {
+		"use-sync-external-store": "^1.6.0"
+	},
+	"__metadata": {
+		"installedTimestamp": 1786697128998,
+		"targetPlatform": "undefined",
+		"size": 194910
+	}
+}

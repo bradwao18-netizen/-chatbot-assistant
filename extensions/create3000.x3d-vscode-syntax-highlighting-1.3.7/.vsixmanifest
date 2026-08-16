@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+	<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+		<Metadata>
+			<Identity Language="en-US" Id="x3d-vscode-syntax-highlighting" Version="1.3.7" Publisher="create3000" />
+			<DisplayName>X3D Syntax Highlighting for VS Code</DisplayName>
+			<Description xml:space="preserve">Provides Syntax Highlighting for All X3D Encodings and VRML 2.0 Files in VS Code</Description>
+			<Tags>3D,JSON,syntax highlighting,tools,VRML,WRL,X3D,X3DJ,X3DV,snippet,x3dv,vrml,__ext_x3dv,__ext_wrl,__ext_vrml,xml,__ext_x3d,json,__ext_x3dj,__web_extension,__sponsor_extension</Tags>
+			<Categories>Programming Languages,Snippets</Categories>
+			<GalleryFlags>Public</GalleryFlags>
+			
+			<Properties>
+				<Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.14.0" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionDependencies" Value="" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionPack" Value="create3000.x-ite-vscode,create3000.x-ite-vscode-formatter" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="workspace,web" />
+				<Property Id="Microsoft.VisualStudio.Code.LocalizedLanguages" Value="" />
+				
+				<Property Id="Microsoft.VisualStudio.Code.SponsorLink" Value="https://www.patreon.com/X_ITE" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.Source" Value="https://github.com/create3000/x3d-vscode-syntax-highlighting.git" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.Getstarted" Value="https://github.com/create3000/x3d-vscode-syntax-highlighting.git" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.GitHub" Value="https://github.com/create3000/x3d-vscode-syntax-highlighting.git" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.Support" Value="https://github.com/create3000/x3d-vscode-syntax-highlighting/issues" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.Learn" Value="https://github.com/create3000/x3d-vscode-syntax-highlighting" />
+				<Property Id="Microsoft.VisualStudio.Services.Branding.Color" Value="#383838" />
+				<Property Id="Microsoft.VisualStudio.Services.Branding.Theme" Value="dark" />
+				<Property Id="Microsoft.VisualStudio.Services.GitHubFlavoredMarkdown" Value="true" />
+				<Property Id="Microsoft.VisualStudio.Services.Content.Pricing" Value="Free"/>
+
+				
+				
+			</Properties>
+			<License>extension/LICENSE.md</License>
+			<Icon>extension/images/icon.png</Icon>
+		</Metadata>
+		<Installation>
+			<InstallationTarget Id="Microsoft.VisualStudio.Code"/>
+		</Installation>
+		<Dependencies/>
+		<Assets>
+			<Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true" />
+			<Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true" />
+<Asset Type="Microsoft.VisualStudio.Services.Content.Changelog" Path="extension/CHANGELOG.md" Addressable="true" />
+<Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE.md" Addressable="true" />
+<Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/images/icon.png" Addressable="true" />
+		</Assets>
+	</PackageManifest>

@@ -1,0 +1,192 @@
+{
+	"name": "haze",
+	"displayName": "Haze",
+	"description": "Automatically explain exceptions and stack traces for .NET, Python, Node.js, PowerShell, Java, and Go in VS Code with one-click CodeLens and terminal detection.",
+	"version": "1.0.0",
+	"publisher": "haze",
+	"icon": "icon.png",
+	"homepage": "https://www.haze.no",
+	"keywords": [
+		"error",
+		"stack trace",
+		"debug",
+		"explain",
+		"haze",
+		"ai",
+		"csharp",
+		"dotnet",
+		"python",
+		"node",
+		"powershell",
+		"java",
+		"go",
+		"javascript",
+		"typescript",
+		"codereview",
+		"devtools"
+	],
+	"engines": {
+		"vscode": "^1.85.0"
+	},
+	"categories": [
+		"Debuggers",
+		"Other"
+	],
+	"activationEvents": [
+		"onCommand:haze.explain",
+		"onLanguage:csharp",
+		"onLanguage:python",
+		"onLanguage:javascript",
+		"onLanguage:typescript",
+		"onLanguage:javascriptreact",
+		"onLanguage:typescriptreact",
+		"onLanguage:powershell",
+		"onLanguage:java",
+		"onLanguage:go",
+		"onLanguage:log",
+		"onLanguage:plaintext",
+		"onStartupFinished"
+	],
+	"main": "./out/extension.js",
+	"contributes": {
+		"codeLens": [
+			{
+				"language": "csharp"
+			},
+			{
+				"language": "python"
+			},
+			{
+				"language": "javascript"
+			},
+			{
+				"language": "typescript"
+			},
+			{
+				"language": "javascriptreact"
+			},
+			{
+				"language": "typescriptreact"
+			},
+			{
+				"language": "powershell"
+			},
+			{
+				"language": "java"
+			},
+			{
+				"language": "go"
+			},
+			{
+				"language": "log"
+			},
+			{
+				"language": "plaintext"
+			}
+		],
+		"commands": [
+			{
+				"command": "haze.explain",
+				"title": "Explain with Haze"
+			},
+			{
+				"command": "haze.openApiKeySettings",
+				"title": "Open API key settings"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "haze.explain",
+				"key": "ctrl+shift+e",
+				"mac": "cmd+shift+e",
+				"when": "editorTextFocus"
+			},
+			{
+				"command": "haze.explain",
+				"key": "ctrl+shift+e",
+				"mac": "cmd+shift+e",
+				"when": "terminalFocus"
+			},
+			{
+				"command": "haze.explain",
+				"key": "ctrl+shift+e",
+				"mac": "cmd+shift+e",
+				"when": "inDebugRepl"
+			}
+		],
+		"menus": {
+			"editor/context": [
+				{
+					"command": "haze.explain",
+					"when": "editorTextFocus"
+				}
+			],
+			"terminal/context": [
+				{
+					"command": "haze.explain",
+					"when": "terminalFocus"
+				}
+			],
+			"terminal/title": [
+				{
+					"command": "haze.explain"
+				}
+			],
+			"view/item/context": [
+				{
+					"command": "haze.explain",
+					"when": "view == 'workbench.panel.markers.view'"
+				},
+				{
+					"command": "haze.explain",
+					"when": "view == 'workbench.panel.output'"
+				},
+				{
+					"command": "haze.explain",
+					"when": "view == 'workbench.panel.repl.view'"
+				}
+			]
+		},
+		"configuration": {
+			"title": "Haze",
+			"properties": {
+				"haze.apiUrl": {
+					"type": "string",
+					"default": "https://www.haze.no",
+					"description": "Haze API base URL (e.g. https://www.haze.no or http://localhost:3001 for dev)."
+				},
+				"haze.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "Optional API key for programmatic access. Get one from your Haze account."
+				},
+				"haze.codelens.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Show automatic CodeLens above exception lines (C#, Python, Node.js, PowerShell, Java, Go)."
+				},
+				"haze.terminalDetection.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Automatically detect exceptions in terminal output and offer explanations (C#, Python, Node.js, PowerShell, Java, Go). Requires VS Code's terminal output API."
+				}
+			}
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run compile",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./"
+	},
+	"devDependencies": {
+		"@types/node": "^20.10.0",
+		"@types/vscode": "^1.85.0",
+		"typescript": "^5.3.0"
+	},
+	"dependencies": {},
+	"__metadata": {
+		"installedTimestamp": 1786697305142,
+		"targetPlatform": "undefined",
+		"size": 69394
+	}
+}

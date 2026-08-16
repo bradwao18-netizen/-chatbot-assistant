@@ -1,0 +1,81 @@
+{
+  "fileTypes": [],
+  "injectionSelector": "L:text.html.markdown -comment -(string - meta.embedded)",
+  "patterns": [
+    {
+      "include": "#fenced_code_block_x3d"
+    },
+    {
+      "include": "#fenced_code_block_vrml"
+    }
+  ],
+  "scopeName": "markdown.embedded.x3d",
+  "repository": {
+    "fenced_code_block_x3d": {
+			"begin": "(^|\\G)(\\s*)(`{3,}|~{3,})\\s*(?i:(x3d)((\\s+|:|,|\\{|\\?)[^`]*)?$)",
+			"name": "markup.fenced_code.block.markdown",
+			"end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+			"beginCaptures": {
+				"3": {
+					"name": "punctuation.definition.markdown"
+				},
+				"4": {
+					"name": "fenced_code.block.language.markdown"
+				},
+				"5": {
+					"name": "fenced_code.block.language.attributes.markdown"
+				}
+			},
+			"endCaptures": {
+				"3": {
+					"name": "punctuation.definition.markdown"
+				}
+			},
+			"patterns": [
+				{
+					"begin": "(^|\\G)(\\s*)(.*)",
+					"while": "(^|\\G)(?!\\s*([`~]{3,})\\s*$)",
+					"contentName": "meta.embedded.block.xml",
+					"patterns": [
+						{
+							"include": "text.xml"
+						}
+					]
+				}
+			]
+		},
+    "fenced_code_block_vrml": {
+			"begin": "(^|\\G)(\\s*)(`{3,}|~{3,})\\s*(?i:(vrml)((\\s+|:|,|\\{|\\?)[^`]*)?$)",
+			"name": "markup.fenced_code.block.markdown",
+			"end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+			"beginCaptures": {
+				"3": {
+					"name": "punctuation.definition.markdown"
+				},
+				"4": {
+					"name": "fenced_code.block.language.markdown"
+				},
+				"5": {
+					"name": "fenced_code.block.language.attributes.markdown"
+				}
+			},
+			"endCaptures": {
+				"3": {
+					"name": "punctuation.definition.markdown"
+				}
+			},
+			"patterns": [
+				{
+					"begin": "(^|\\G)(\\s*)(.*)",
+					"while": "(^|\\G)(?!\\s*([`~]{3,})\\s*$)",
+					"contentName": "meta.embedded.block.x3dv",
+					"patterns": [
+						{
+							"include": "source.x3dv"
+						}
+					]
+				}
+			]
+		}
+  }
+}

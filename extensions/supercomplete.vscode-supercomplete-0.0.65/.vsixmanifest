@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+	<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+		<Metadata>
+			<Identity Language="en-US" Id="vscode-supercomplete" Version="0.0.65" Publisher="supercomplete" />
+			<DisplayName>SuperComplete - AI Text Formatter for plaintext, txt, http, xml, markdown, latex, etc. and Free AI GPT-5 Agentic Chat and Autocomplete</DisplayName>
+			<Description xml:space="preserve">AI Text Formatter for plaintext, txt, http, xml, markdown, latex, etc. and Free AI GPT-5 Agentic Chat and Autocomplete</Description>
+			<Tags>format,formatter,prettier,rest client,ai,gpt,agent,free,javascript,python,markdown,latex,rest,chat,keybindings,http,HTTP,__ext_http,__ext_rest,plaintext,__ext_txt,xml,XML,__ext_xml,yaml,YAML,__ext_yaml,__ext_yml,Markdown,__ext_md,__ext_markdown,LaTeX,__ext_tex,__ext_latex,js</Tags>
+			<Categories>Formatters,AI,Chat,Data Science,Programming Languages,Snippets,Linters,Debuggers,Extension Packs,Language Packs,Testing,Visualization,Education,Machine Learning,Keymaps,Themes,Other</Categories>
+			<GalleryFlags>Public</GalleryFlags>
+			
+			<Properties>
+				<Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.0.0" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionDependencies" Value="" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionPack" Value="" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="workspace" />
+				<Property Id="Microsoft.VisualStudio.Code.LocalizedLanguages" Value="" />
+				<Property Id="Microsoft.VisualStudio.Code.EnabledApiProposals" Value="" />
+				
+				<Property Id="Microsoft.VisualStudio.Code.ExecutesCode" Value="true" />
+				
+				<Property Id="Microsoft.VisualStudio.Services.Links.Source" Value="https://github.com/supercomplete/supercomplete.git" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.Getstarted" Value="https://github.com/supercomplete/supercomplete.git" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.GitHub" Value="https://github.com/supercomplete/supercomplete.git" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.Support" Value="https://github.com/supercomplete/supercomplete/issues" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.Learn" Value="https://github.com/supercomplete/supercomplete#readme" />
+				
+				
+				<Property Id="Microsoft.VisualStudio.Services.GitHubFlavoredMarkdown" Value="true" />
+				<Property Id="Microsoft.VisualStudio.Services.Content.Pricing" Value="Free"/>
+
+				
+				
+			</Properties>
+			<License>extension/LICENSE.md</License>
+			<Icon>extension/media/logo.png</Icon>
+		</Metadata>
+		<Installation>
+			<InstallationTarget Id="Microsoft.VisualStudio.Code"/>
+		</Installation>
+		<Dependencies/>
+		<Assets>
+			<Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true" />
+			<Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/readme.md" Addressable="true" />
+<Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE.md" Addressable="true" />
+<Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/media/logo.png" Addressable="true" />
+		</Assets>
+	</PackageManifest>

@@ -1,0 +1,162 @@
+#X3D V4.1 utf8 X_ITE V15.1.4
+
+PROFILE Interchange
+
+COMPONENT Core : 2
+COMPONENT Networking : 2
+COMPONENT Scripting : 1
+COMPONENT Shaders : 1
+COMPONENT X_ITE : 1
+
+UNIT angle degree 0.017453292519943295
+
+META "key" "value (https://example.com/foo/bah.html)"
+META "creator" "Holger Seelig"
+META "created" "Wed, 01 Apr 2026 15:12:51 GMT"
+META "modified" "Wed, 06 May 2026 08:12:06 GMT"
+META "generator" "Sunrize X3D Editor V2.0.16, https://create3000.github.io/sunrize/"
+
+EXTERNPROTO Extern [
+  initializeOnly SFString name
+]
+[ ]
+
+PROTO Proto [
+  initializeOnly SFString   name "DefaultName"
+  inputOnly      SFVec3f    translation
+  outputOnly     SFRotation rotation
+  inputOutput    MFNode     children [ ]
+]
+{
+  Group {
+    children IS children
+  }
+}
+
+DEF NoComment1 Group { }
+
+DEF NoComment2 Group { }
+
+DEF Box1 Transform {
+  translation -3 0 0
+  children InstancedShape {
+    translations 0 0 0
+    appearance Appearance {
+      material Material { }
+    }
+    geometry DEF Geometry Box { }
+  }
+}
+
+DEF Box2 Transform {
+  translation 3 0 0
+  children Shape {
+    appearance Appearance {
+      shaders DEF NewShader ComposedShader {
+        language "GLSL"
+        parts [
+          DEF VertexShader ShaderPart {
+            url "data:x-shader/x-vertex,#version 300 es
+
+precision highp float;
+precision highp int;
+
+uniform mat4 x3d_ProjectionMatrix;
+uniform mat4 x3d_ModelViewMatrix;
+
+in vec4 x3d_Vertex;
+
+void
+main ()
+{
+   gl_Position = x3d_ProjectionMatrix * x3d_ModelViewMatrix * x3d_Vertex;
+}
+"
+          }
+          DEF FragmentShader ShaderPart {
+            type "FRAGMENT"
+            url "data:x-shader/x-fragment,#version 300 es
+
+precision highp float;
+precision highp int;
+
+out vec4 x3d_FragColor;
+
+void
+main ()
+{
+   x3d_FragColor = vec4 (1.0, 0.0, 0.0, 1.0);
+}
+"
+          }
+        ]
+      }
+    }
+    geometry USE Geometry
+  }
+}
+
+DEF Instance_1 Proto {
+  name "CustomProto"
+}
+
+Script {
+  inputOutput    SFBool   true TRUE
+  inputOutput    SFBool   false FALSE
+  inputOutput    SFNode   null NULL
+  inputOutput    SFColor  color 1 0 0
+  inputOutput    SFString string "Hello World"
+  inputOutput    MFFloat  floats [ 0.123, 0.001, 123 ]
+  inputOutput    MFInt32  ints [ -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ]
+  inputOutput    SFImage  image 1 1 3 0xffaa33
+  initializeOnly MFNode   nodes [
+    Material { }
+    DEF Instance Proto {
+      name "CustomProto"
+    }
+    USE Box2
+  ]
+
+  url "ecmascript:
+function initialize ()
+{
+  const p = [ ];
+
+  for (const { name } of Browser .supportedProfiles)
+    p .push (name);
+
+  console .log (p .sort () .join ('|'));
+
+  const c = [ ];
+
+  for (const { name } of Browser .supportedComponents)
+    c .push (name);
+
+  console .log (c .sort () .join ('|'));
+
+  // Test string in string.
+  print (\"a image:\", image);
+  print (\"some integers:\", ints);
+
+  print (\"foo\", image, \"foo \\\"string in string\\\" \");
+  print (\"foo \\\\ \\\"string in string\\\" bah\", image);
+  print (SFColor .fromString (/* css */ `rgb(50, 100, 200)`), 'foo');
+
+  // Test parentheses.
+  foo (bah (bas ()));
+}
+
+const foo = bah = bas = () => { };
+"
+}
+
+DEF Inline Inline {
+  url "box.x3dv"
+}
+
+IMPORT Inline.ExportedBox AS ImportedBox DESCRIPTION "ImportedBox Description"
+
+ROUTE Box1.translation_changed TO Box2.set_translation
+ROUTE Box2.translation_changed TO Box1.set_translation
+
+EXPORT Box1 AS ExportedBox DESCRIPTION "ExportedBox Description"

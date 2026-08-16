@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+	<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+		<Metadata>
+			<Identity Language="en-US" Id="x-ite-vscode-formatter" Version="2.0.11" Publisher="create3000" />
+			<DisplayName>X_ITE VS Code Formatter</DisplayName>
+			<Description xml:space="preserve">X3D and VRML Formatter for VS Code</Description>
+			<Tags>X3D,X3DV,X3DJ,VRML,WRL,x3d,x3dv,x3dj,vrml,__sponsor_extension</Tags>
+			<Categories>Formatters</Categories>
+			<GalleryFlags>Public</GalleryFlags>
+			
+			<Properties>
+				<Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.93.0" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionDependencies" Value="" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionPack" Value="create3000.x-ite-vscode,create3000.x3d-vscode-syntax-highlighting" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="workspace" />
+				<Property Id="Microsoft.VisualStudio.Code.LocalizedLanguages" Value="" />
+				
+				<Property Id="Microsoft.VisualStudio.Code.SponsorLink" Value="https://www.patreon.com/X_ITE" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.Source" Value="https://github.com/create3000/x-ite-vscode-formatter.git" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.Getstarted" Value="https://github.com/create3000/x-ite-vscode-formatter.git" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.GitHub" Value="https://github.com/create3000/x-ite-vscode-formatter.git" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.Support" Value="https://github.com/create3000/x-ite-vscode-formatter/issues" />
+				<Property Id="Microsoft.VisualStudio.Services.Links.Learn" Value="https://create3000.github.io/x_ite/" />
+				<Property Id="Microsoft.VisualStudio.Services.Branding.Color" Value="#383838" />
+				<Property Id="Microsoft.VisualStudio.Services.Branding.Theme" Value="dark" />
+				<Property Id="Microsoft.VisualStudio.Services.GitHubFlavoredMarkdown" Value="true" />
+				<Property Id="Microsoft.VisualStudio.Services.Content.Pricing" Value="Free"/>
+
+				
+				
+			</Properties>
+			<License>extension/LICENSE.md</License>
+			<Icon>extension/images/icon.png</Icon>
+		</Metadata>
+		<Installation>
+			<InstallationTarget Id="Microsoft.VisualStudio.Code"/>
+		</Installation>
+		<Dependencies/>
+		<Assets>
+			<Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true" />
+			<Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true" />
+<Asset Type="Microsoft.VisualStudio.Services.Content.Changelog" Path="extension/CHANGELOG.md" Addressable="true" />
+<Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE.md" Addressable="true" />
+<Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/images/icon.png" Addressable="true" />
+		</Assets>
+	</PackageManifest>
